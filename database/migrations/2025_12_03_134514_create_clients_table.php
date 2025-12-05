@@ -6,28 +6,33 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::dropIfExists('clients');
         Schema::create('clients', function (Blueprint $table) {
             $table->id();
             $table->timestamps();
-            $table->string('name');
+            $table->softDeletes();
             
-            $table->string('phone')->nullable();
-            $table->integer('rating')->default(0);
-            $table->foreignId('project_id')->constrained('projects')->onDelete('cascade');
+            $table->string('name');
+            $table->string('email')->nullable()->unique();
+            $table->string('phone');
+            $table->tinyInteger('rating')->default(0);
+            $table->text('address')->nullable();
+            
+            $table->foreignId('project_id')
+                ->constrained('projects')
+                ->onDelete('cascade');
+
+            // Indexes for query optimization
+            $table->index('project_id');
+            $table->index('rating');
+            $table->index('created_at');
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
-    { 
+    {
         Schema::dropIfExists('clients');
     }
 };

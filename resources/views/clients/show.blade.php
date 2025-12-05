@@ -2,6 +2,18 @@
 <x-layout>
    
     <h2>Client Details - ID: {{ $client['id'] }}</h2>
+    <div class="flex gap-2 mb-4">
+    <a href="{{ route('clients.edit', $client) }}" class="bg-yellow-500 text-white px-4 py-2 rounded">
+        Edit Client
+    </a>
+    <form action="{{ route('clients.destroy', $client) }}" method="POST" class="inline">
+        @csrf
+        @method('DELETE')
+        <button type="submit" class="bg-red-500 text-white px-4 py-2 rounded" onclick="return confirm('Delete this client?')">
+            Delete Client
+        </button>
+    </form>
+</div>
   <div class="bg-gray-200 p-4 rounded">
 <p><strong>Skill level:</strong> {{ $client->skill }}</p>
 <p><strong>About me:</strong></p>

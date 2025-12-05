@@ -1,30 +1,15 @@
 <?php
 
-use App\Http\Controllers\clientsController;
+use App\Http\Controllers\ClientController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('welcome');
+})->name('home');
+
+Route::resource('clients', ClientController::class);
+
+// Additional routes for API if needed later
+Route::prefix('api')->group(function () {
+    // API routes will go here
 });
-
-Route::get('/clients',
-   [clientsController::class, 'index' ]
-)->name('clients.index'
-);
-
-Route::get('/clients/create',
- [clientsController::class, 'create' ]
-) ->name('clients.create'
-);
-Route::get('/clients/{client}',
-   [clientsController::class, 'show' ]
-)->name('clients.show'
-);
-Route::post('/clients',
-[clientsController::class, 'store' ]
-)->name('clients.store'
-);
-Route::delete('/clients/{client}',
-   [clientsController::class, 'destroy' ]
-)->name('clients.destroy'
-);

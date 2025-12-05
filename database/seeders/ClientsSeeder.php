@@ -4,7 +4,7 @@ namespace Database\Seeders;
 
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
-use App\Models\clients;
+use App\Models\Client;
 
 class ClientsSeeder extends Seeder
 {
@@ -13,6 +13,6 @@ class ClientsSeeder extends Seeder
      */
     public function run(): void
     {
-        clients::factory()->count(50)->create();
+        Client::factory()->count(50)->create();
     }
 }

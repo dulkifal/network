@@ -2,7 +2,7 @@
 
 namespace Database\Seeders;
 
-use App\Models\projects;
+use App\Models\Project;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -13,6 +13,6 @@ class ProjectsSeeder extends Seeder
      */
     public function run(): void
     {
-        projects::factory()->count(10)->create();
+        Project::factory()->count(10)->create();
     }
 }

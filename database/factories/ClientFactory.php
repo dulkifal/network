@@ -2,13 +2,13 @@
 
 namespace Database\Factories;
 
-use App\Models\projects;
+use App\Models\Project;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\clients>
+ * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Client>
  */
-class ClientsFactory extends Factory
+class ClientFactory extends Factory
 {
     /**
      * Define the model's default state.
@@ -21,7 +21,7 @@ class ClientsFactory extends Factory
             'name' => $this->faker->company(),
             'phone' => $this->faker->phoneNumber(),
             'rating' => $this->faker->numberBetween(1, 10),
-            "project_id" => projects::inRandomOrder()->first()->id,
+            "project_id" => Project::inRandomOrder()->first()->id,
         ];
     }
 }

@@ -1,6 +1,9 @@
 <?php
 
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Pagination\LengthAwarePaginator;
+
+uses(RefreshDatabase::class);
 
 test('the clients index page is displayed', function () {
     $response = $this->get('/clients');

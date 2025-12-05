@@ -6,25 +6,25 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
+        Schema::dropIfExists('projects');
         Schema::create('projects', function (Blueprint $table) {
             $table->id();
             $table->timestamps();
-           
+            $table->softDeletes();
+            
             $table->string('name');
-            $table->string('description');
-            $table->string('location');
+            $table->text('description')->nullable();
+            $table->string('location')->nullable();
+            $table->string('status')->default('active');
 
+            // Indexes
+            $table->index('status');
+            $table->index('created_at');
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('projects');
